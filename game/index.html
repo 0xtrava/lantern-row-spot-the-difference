@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row — Spot the Difference</title>
+<meta name="description" content="A cozy harbor night-market spot-the-difference game. Three hand-drawn scenes, fair sneaky differences, hints, combos and a ticking lantern clock.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='13' fill='%23ffb84d'/%3E%3Crect x='11' y='1' width='10' height='4' fill='%238a4b21'/%3E%3Crect x='11' y='27' width='10' height='4' fill='%238a4b21'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Row</h1>
+        <p class="tagline">Spot the difference on the harbor market street</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <span class="hud-big"><span id="remaining-count">7</span><span class="hud-of"> / <span id="total-count">7</span></span></span>
+      <span id="found-dots" aria-hidden="true"></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <span class="hud-big" id="score-value">0</span>
+      <span class="hud-sub" id="combo-value">combo ×1</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Lantern clock</span>
+      <span class="hud-big" id="time-value">3:00</span>
+      <span class="time-bar"><span id="time-fill"></span></span>
+    </div>
+    <div class="hud-card hud-actions">
+      <button id="hint-btn" type="button">Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+      <button id="pause-btn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restart-btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on <kbd>M</kbd></button>
+    </div>
+  </section>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1240" height="640" aria-label="Two near-identical harbor scenes side by side. Click a difference on either picture."></canvas>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Level complete</h2>
+        <p id="overlay-stars" aria-hidden="true"></p>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons">
+          <button id="overlay-next" type="button">Next level</button>
+          <button id="overlay-replay" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="howto">
+    <p><strong>How to play:</strong> the two pictures differ in a handful of sneaky ways. Click a difference on <em>either</em> picture to ring it on both.
+    Wrong clicks cost 8 seconds. A hint pulses one unfound spot but costs 150 points. Find them in a row to grow your combo.</p>
+    <p class="keys"><strong>Keyboard:</strong> arrow keys move the brass crosshair, <kbd>Enter</kbd> marks the spot, <kbd>Tab</kbd> swaps picture,
+    <kbd>H</kbd> hint, <kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>1</kbd>–<kbd>3</kbd> pick a level, <kbd>M</kbd> sound.</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
