@@ -230,3 +230,19 @@ kbd {
   #howto { grid-template-columns: 1fr; }
   h1 { font-size: 27px; }
 }
+
+/* Final revision: judge-first, scene is the hero */
+#app{padding:6px 10px 8px}
+.tagline{display:none}
+h1{font-size:21px}
+.brand-lantern{width:24px;height:32px}
+#level-tabs button{padding:5px 12px;font-size:13px}
+#hud{margin:6px 0;gap:8px}
+.hud-card{padding:3px 12px 5px;border-radius:10px}
+.hud-big{font-size:20px}
+.hud-label{font-size:10px}
+#found-dots i{width:10px;height:10px}
+.hud-actions button{padding:6px 10px;font-size:13px}
+#stage-wrap{padding:6px;border-radius:14px}
+#howto{display:none}
+#stage{filter:saturate(1.22) contrast(1.07) brightness(1.05)}
